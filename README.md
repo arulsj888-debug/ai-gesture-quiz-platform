@@ -49,11 +49,11 @@ A smart classroom solution that transforms standard CCTV or webcams into an inte
     *   Create a `.env` file in the root directory:
         ```env
         OPENAI_API_KEY=your_key
-        MONGO_URI=mongodb://localhost:27017
-        DB_HOST=localhost
-        DB_USER=postgres
-        DB_PASSWORD=password
-        DB_NAME=school_db
+        MONGO_URI=your_mongo_uri
+        DB_HOST=your_postgres_host
+        DB_USER=your_username
+        DB_PASSWORD=your_password
+        DB_NAME=your_database_name
         ```
 
 ## 🚀 Usage
@@ -62,7 +62,7 @@ A smart classroom solution that transforms standard CCTV or webcams into an inte
     ```bash
     python app.py
     ```
-    *The server runs on port 8027 by default.*
+    *The server runs on port 0000 by default.*
 
 2.  **Trigger a Quiz:**
     *   Send a POST request to `/content/start_quiz` with the `process_selector_id` and `center_code`.
