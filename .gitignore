@@ -1,0 +1,12 @@
+__pycache__/
+.env
+src/.env   <-- ADD THIS LINE EXPLICITLY
+.venv/
+env/
+*.pyc
+.DS_Store
+.insightface/
+models/
+*.pt
+*.pth
+*.onnx

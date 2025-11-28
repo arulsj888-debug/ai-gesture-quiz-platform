@@ -1,0 +1,45 @@
+stages:
+  - build
+  - test
+  - deploy
+  
+variables:
+  CONTAINER_RELEASE_IMAGE: $CI_REGISTRY_IMAGE:sas
+  ENV_FILE: config/env.production
+
+default:
+  image: docker:latest
+  services:
+    - docker:dind
+
+before_script:
+  - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+build:
+  stage: build
+  tags:
+    - sas
+  script:
+    - docker build -t $CONTAINER_RELEASE_IMAGE -f Dockerfile .
+    - docker push $CONTAINER_RELEASE_IMAGE
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+test:
+  stage: test
+  tags:
+    - sas
+  script:
+    - echo "Running tests..."
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+deploy:
+  stage: deploy
+  tags:
+    - sas
+  script:
+    - echo "Triggering deployment pipeline..."
+    - curl --request POST --form "token=${DEPLOY_REPO_TRIGGER_TOKEN}" --form "ref=main" "https://srv861308.hstgr.cloud/api/v4/projects/${DEPLOY_REPO_ID}/trigger/pipeline"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
